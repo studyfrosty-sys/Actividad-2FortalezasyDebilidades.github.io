@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis DOFA - I.E.D. Jorge Eliécer Gaitán</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f5f5f5;
+            padding: 40px 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 4px solid #1e40af;
+        }
+        
+        header h1 {
+            font-size: 2.8em;
+            color: #1e40af;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        header .subtitle {
+            font-size: 1.3em;
+            color: #4b5563;
+            margin-bottom: 8px;
+        }
+        
+        header .info {
+            font-size: 1em;
+            color: #6b7280;
+        }
+        
+        .foda-matrix {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .foda-section {
+            background: #fff;
+            border: 2px solid #e5e7eb;
+            padding: 30px;
+            min-height: 450px;
+        }
+        
+        .foda-section h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid;
+            font-weight: 700;
+        }
+        
+        .fortalezas {
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            color: white;
+        }
+        
+        .fortalezas h2 {
+            color: white;
+            border-color: rgba(255,255,255,0.3);
+        }
+        
+        .oportunidades {
+            background: #f8f9fa;
+            border-color: #1e40af;
+        }
+        
+        .oportunidades h2 {
+            color: #1e40af;
+            border-color: #1e40af;
+        }
+        
+        .debilidades {
+            background: #f8f9fa;
+            border-color: #6b7280;
+        }
+        
+        .debilidades h2 {
+            color: #6b7280;
+            border-color: #6b7280;
+        }
+        
+        .amenazas {
+            background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+            color: white;
+        }
+        
+        .amenazas h2 {
+            color: white;
+            border-color: rgba(255,255,255,0.3);
+        }
+        
+        .foda-section ul {
+            list-style: none;
+        }
+        
+        .foda-section li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.6;
+            font-size: 1.05em;
+        }
+        
+        .foda-section li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        .fortalezas li:before,
+        .amenazas li:before {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .oportunidades li:before {
+            color: #1e40af;
+        }
+        
+        .debilidades li:before {
+            color: #6b7280;
+        }
+        
+        .estrategias-section {
+            margin-top: 50px;
+        }
+        
+        .section-title {
+            background: #1e40af;
+            color: white;
+            padding: 20px 30px;
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+        
+        .estrategias-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .estrategia-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            padding: 25px;
+        }
+        
+        .estrategia-card h3 {
+            color: #1e40af;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #1e40af;
+        }
+        
+        .estrategia-card ul {
+            list-style: none;
+        }
+        
+        .estrategia-card li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.5;
+            color: #4b5563;
+        }
+        
+        .estrategia-card li:before {
+            content: "●";
+            position: absolute;
+            left: 0;
+            color: #1e40af;
+        }
+        
+        .info-institucional {
+            background: #f8f9fa;
+            border-left: 5px solid #1e40af;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .info-institucional h3 {
+            color: #1e40af;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .info-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .info-item h4 {
+            color: #1e40af;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        
+        .info-item p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #e5e7eb;
+            color: #6b7280;
+        }
+        
+        @media (max-width: 1024px) {
+            .foda-matrix,
+            .estrategias-grid,
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ANÁLISIS DOFA INSTITUCIONAL</h1>
+            <p class="subtitle">I.E.D. Colegio Jorge Eliécer Gaitán</p>
+            <p class="info">Localidad 12 - Barrios Unidos, Bogotá D.C.</p>
+            <p class="info">Análisis Estratégico 2024</p>
+        </header>
+        
+        <div class="foda-matrix">
+            <div class="foda-section fortalezas">
+                <h2>FORTALEZAS</h2>
+                <ul>
+                    <li><strong>Trayectoria Histórica:</strong> 76 años de experiencia educativa (fundado en 1948) con reconocimiento institucional consolidado en Bogotá</li>
+                    <li><strong>Articulación Educación Superior:</strong> Convenios activos con Universidad Santo Tomás y Politécnico Grancolombiano para educación media fortalecida</li>
+                    <li><strong>Infraestructura Multi-sede:</strong> 3 sedes especializadas (Preescolar, Primaria y Secundaria/Media) que permiten atención diferenciada por nivel</li>
+                    <li><strong>Programas de Emprendimiento:</strong> Feria de emprendimiento gaitanista con apoyo universitario del Politécnico</li>
+                    <li><strong>Amplia Cobertura:</strong> Atención a más de 2.000 estudiantes en jornadas mañana y tarde</li>
+                    <li><strong>Educación Gratuita:</strong> Sector oficial con acceso sin barreras económicas para población vulnerable</li>
+                    <li><strong>Formación Integral:</strong> Programas de orientación escolar, escuela de padres y apoyo socioemocional</li>
+                    <li><strong>Jornada Única:</strong> Implementada desde 2015-2016, ofreciendo más tiempo para formación integral</li>
+                </ul>
+            </div>
+            
+            <div class="foda-section oportunidades">
+                <h2>OPORTUNIDADES</h2>
+                <ul>
+                    <li><strong>Políticas de Calidad Distrital:</strong> Programas de Bachillerato Internacional disponibles para colegios oficiales de Bogotá</li>
+                    <li><strong>Conectividad Garantizada:</strong> Secretaría de Educación adjudicó servicio de conectividad para todas las instituciones distritales</li>
+                    <li><strong>Articulación Masiva:</strong> 222 colegios oficiales articulados con SENA y Universidad en Tu Colegio beneficiando 37.221 estudiantes</li>
+                    <li><strong>Empleabilidad Juvenil:</strong> Programa Jóvenes a la E con 8.000 nuevos cupos disponibles</li>
+                    <li><strong>Tendencias STEAM:</strong> Demanda creciente de habilidades en ciencia, tecnología, ingeniería, artes y matemáticas</li>
+                    <li><strong>Plataforma SACE:</strong> Cerca de 50 aliados estratégicos disponibles para proyectos educativos innovadores</li>
+                    <li><strong>Formación Docente:</strong> Programas distritales de capacitación continua y actualización pedagógica</li>
+                    <li><strong>Transformación Digital:</strong> Recursos institucionales para innovación y tecnología educativa</li>
+                </ul>
+            </div>
+            
+            <div class="foda-section debilidades">
+                <h2>DEBILIDADES</h2>
+                <ul>
+                    <li><strong>Dispersión Geográfica:</strong> 3 sedes alejadas entre sí dificultan gestión unificada y movilidad de estudiantes</li>
+                    <li><strong>Infraestructura Envejecida:</strong> Edificaciones con más de 70 años requieren modernización y mantenimiento constante</li>
+                    <li><strong>Recursos Tecnológicos:</strong> Posible déficit de dispositivos digitales por estudiante y equipamiento actualizado</li>
+                    <li><strong>Presencia Digital Limitada:</strong> Sitio web institucional básico con poca actualización y baja presencia en redes sociales</li>
+                    <li><strong>Oferta Poco Diversificada:</strong> Escasas opciones de énfasis o profundización académica más allá de la media fortalecida existente</li>
+                    <li><strong>Limitación Presupuestal:</strong> Alta dependencia del presupuesto distrital con poca generación de recursos propios</li>
+                    <li><strong>Rotación Docente:</strong> Procesos de provisión de vacantes pueden afectar continuidad de proyectos pedagógicos</li>
+                    <li><strong>Comunicación Institucional:</strong> Canales débiles para promoción externa y captación de nuevos estudiantes</li>
+                </ul>
+            </div>
+            
+            <div class="foda-section amenazas">
+                <h2>AMENAZAS</h2>
+                <ul>
+                    <li><strong>Competencia Sector Privado:</strong> Oferta privada con mayores recursos financieros y estrategias de marketing agresivas</li>
+                    <li><strong>Deserción Escolar:</strong> Vulnerabilidad socioeconómica de la población estudiantil puede afectar la permanencia</li>
+                    <li><strong>Inestabilidad Política:</strong> Cambios en políticas educativas según administraciones distritales afectan continuidad de programas</li>
+                    <li><strong>Brecha Digital Familiar:</strong> Hogares sin acceso a internet o dispositivos limitan educación virtual y tareas digitales</li>
+                    <li><strong>Inseguridad del Entorno:</strong> Problemas de convivencia y violencia urbana en sectores aledaños a las sedes</li>
+                    <li><strong>Colegios en Concesión:</strong> Preferencia de algunas familias por nuevas instituciones con infraestructura moderna</li>
+                    <li><strong>Recortes Presupuestales:</strong> Posibles limitaciones en inversión pública para educación oficial</li>
+                    <li><strong>Sobrecupo Institucional:</strong> Saturación de demanda en algunas sedes por crecimiento poblacional del sector</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="estrategias-section">
+            <div class="section-title">CRUCE ESTRATÉGICO DOFA</div>
+            
+            <div class="estrategias-grid">
+                <div class="estrategia-card">
+                    <h3>Estrategias FO (Fortalezas + Oportunidades)</h3>
+                    <ul>
+                        <li><strong>Posicionamiento Media Fortalecida:</strong> Promocionar articulación con universidades como principal diferenciador competitivo</li>
+                        <li><strong>Campus Virtual Gaitanista:</strong> Aprovechar conectividad distrital para desarrollar plataforma propia de contenidos educativos</li>
+                        <li><strong>Hub de Emprendimiento:</strong> Consolidar al colegio como referente distrital en formación empresarial juvenil</li>
+                        <li><strong>Acreditación Internacional:</strong> Postular a programas de Bachillerato Internacional para elevar prestigio institucional</li>
+                    </ul>
+                </div>
+                
+                <div class="estrategia-card">
+                    <h3>Estrategias FA (Fortalezas + Amenazas)</h3>
+                    <ul>
+                        <li><strong>Marketing Institucional Digital:</strong> Campaña en redes mostrando logros, trayectoria y convenios vs. competencia</li>
+                        <li><strong>Programa de Retención Estudiantil:</strong> Usar orientación y apoyo socioemocional para reducir deserción por causas socioeconómicas</li>
+                        <li><strong>Diversificación de Alianzas:</strong> Ampliar convenios educativos para no depender de una sola universidad</li>
+                        <li><strong>Comunidad Gaitanista:</strong> Fortalecer sentido de pertenencia como barrera contra migración a otras instituciones</li>
+                    </ul>
+                </div>
+                
+                <div class="estrategia-card">
+                    <h3>Estrategias DO (Debilidades + Oportunidades)</h3>
+                    <ul>
+                        <li><strong>Modernización Física:</strong> Gestionar recursos SACE y distritales para mejorar infraestructura de las tres sedes</li>
+                        <li><strong>Transformación Digital:</strong> Implementar aulas inteligentes y laboratorios STEAM con recursos distritales disponibles</li>
+                        <li><strong>Nuevos Énfasis Académicos:</strong> Crear profundizaciones en STEAM, artes, bilingüismo o desarrollo sostenible</li>
+                        <li><strong>Presencia Web Profesional:</strong> Rediseñar sitio con información actualizada, procesos de admisión online y contenido multimedia</li>
+                    </ul>
+                </div>
+                
+                <div class="estrategia-card">
+                    <h3>Estrategias DA (Debilidades + Amenazas)</h3>
+                    <ul>
+                        <li><strong>Gestión de Recursos Alternos:</strong> Buscar fondos de cooperación internacional, donaciones empresariales y proyectos concursables</li>
+                        <li><strong>Plan de Comunicaciones Sostenible:</strong> Estrategia en redes sociales con recursos limitados pero contenido de valor</li>
+                        <li><strong>Alianzas Empresariales Locales:</strong> Convenios con empresas del sector para prácticas estudiantiles y posibles patrocinios</li>
+                        <li><strong>Optimización Operativa:</strong> Centralizar procesos administrativos entre sedes para reducir ineficiencias y costos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-institucional">
+            <h3>Información Institucional Clave</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4>📍 Sede A - Secundaria y Media</h4>
+                    <p>Calle 66A #56-25<br>
+                    Bachillerato y educación media fortalecida con articulación universitaria</p>
+                </div>
+                <div class="info-item">
+                    <h4>📍 Sede B - Primaria</h4>
+                    <p>Carrera 47 #71A-89<br>
+                    Educación básica primaria con enfoque en formación integral</p>
+                </div>
+                <div class="info-item">
+                    <h4>📍 Sede C - Preescolar</h4>
+                    <p>Calle 66A #42-00<br>
+                    Primera infancia y educación inicial</p>
+                </div>
+                <div class="info-item">
+                    <h4>👥 Población Estudiantil</h4>
+                    <p>Más de 2.000 estudiantes en jornadas mañana y tarde, con atención a población vulnerable</p>
+                </div>
+                <div class="info-item">
+                    <h4>🤝 Articulación Universitaria</h4>
+                    <p>Universidad Santo Tomás y Politécnico Grancolombiano para programas de media fortalecida</p>
+                </div>
+                <div class="info-item">
+                    <h4>⏰ Jornada Única</h4>
+                    <p>Implementada desde 2015-2016 para mayor tiempo de formación académica y desarrollo integral</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p><strong>Análisis DOFA 2024</strong></p>
+            <p>I.E.D. Colegio Jorge Eliécer Gaitán - Institución Educativa Distrital</p>
+            <p>Documento elaborado para Promoción y Mercadeo - Universidad Manuela Beltrán</p>
+        </footer>
+    </div>
+</body>
+</html>
